@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jake Steffens — Finance × Technology × AI</title>
+<meta name="description" content="Business operations generalist bridging strategy, execution, and AI. Finance background, startup founder, automation builder.">
+<meta property="og:title" content="Jake Steffens — Finance × Technology × AI">
+<meta property="og:description" content="Business operations generalist bridging strategy, execution, and AI. Interactive resume.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-surface: #12121a;
+    --bg-card: #1a1a26;
+    --bg-card-hover: #222233;
+    --border: #2a2a3d;
+    --border-bright: #3d3d5c;
+    --text-primary: #e8e6f0;
+    --text-secondary: #9896a8;
+    --text-muted: #6b6980;
+    --accent-cyan: #00d4aa;
+    --accent-cyan-dim: rgba(0, 212, 170, 0.15);
+    --accent-blue: #4d8bff;
+    --accent-blue-dim: rgba(77, 139, 255, 0.12);
+    --accent-amber: #ffb347;
+    --accent-amber-dim: rgba(255, 179, 71, 0.12);
+    --accent-rose: #ff6b8a;
+    --gradient-hero: linear-gradient(135deg, #0a0a0f 0%, #141428 50%, #0f1a2e 100%);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+    --serif: 'Instrument Serif', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  ::selection { background: var(--accent-cyan); color: var(--bg-deep); }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: transform 0.3s ease;
+  }
+  nav .logo {
+    font-family: var(--mono); font-size: 0.85rem; font-weight: 500;
+    color: var(--accent-cyan); letter-spacing: 0.05em;
+  }
+  nav .nav-links { display: flex; gap: 1.5rem; }
+  nav .nav-links a {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--text-secondary);
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav .nav-links a:hover { color: var(--accent-cyan); }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    min-height: 100vh;
+    background: var(--gradient-hero);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 50%, rgba(0, 212, 170, 0.06), transparent),
+      radial-gradient(ellipse 500px 500px at 80% 30%, rgba(77, 139, 255, 0.05), transparent);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: var(--mono); font-size: 0.8rem; color: var(--accent-cyan);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700;
+    line-height: 1.05; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.4s forwards;
+  }
+  .hero h1 .serif-accent {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    color: var(--accent-cyan);
+  }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--text-secondary); max-width: 640px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease 0.6s forwards;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s ease 0.8s forwards;
+  }
+  .hero-stat .number {
+    font-family: var(--mono); font-size: 2rem; font-weight: 700;
+    color: var(--accent-cyan); display: block;
+  }
+  .hero-stat .label {
+    font-size: 0.8rem; color: var(--text-muted);
+    font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* ═══ SECTIONS ═══ */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;
+  }
+  .section-number {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan); padding: 0.3rem 0.6rem;
+    border-radius: 2px; letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ═══ EXPERIENCE TIMELINE ═══ */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--accent-cyan), var(--border), transparent);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3rem;
+    padding: 1.8rem; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 6px;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .timeline-item:hover {
+    border-color: var(--border-bright); background: var(--bg-card-hover);
+    transform: translateX(4px);
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.85rem; top: 2rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-cyan); border: 2px solid var(--bg-deep);
+    box-shadow: 0 0 12px rgba(0, 212, 170, 0.4);
+  }
+  .timeline-item.current::before {
+    animation: pulse 2s ease infinite;
+  }
+  .timeline-meta {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;
+  }
+  .timeline-company {
+    font-weight: 600; font-size: 1.1rem; color: var(--text-primary);
+  }
+  .timeline-date {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .timeline-role {
+    font-size: 0.95rem; color: var(--accent-cyan); margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .timeline-desc {
+    color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;
+  }
+  .timeline-desc li {
+    margin-bottom: 0.5rem; list-style: none; position: relative;
+    padding-left: 1.2rem;
+  }
+  .timeline-desc li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent-cyan);
+    font-family: var(--mono); font-size: 0.8rem;
+  }
+  .impact-tag {
+    display: inline-block; font-family: var(--mono); font-size: 0.7rem;
+    padding: 0.2rem 0.5rem; border-radius: 3px; margin-right: 0.4rem;
+    margin-top: 0.3rem;
+  }
+  .impact-tag.green { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+  .impact-tag.blue { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .impact-tag.amber { background: var(--accent-amber-dim); color: var(--accent-amber); }
+
+  /* ═══ SKILLS GRID ═══ */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-category {
+    padding: 1.8rem; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 6px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-category:hover {
+    border-color: var(--border-bright); transform: translateY(-2px);
+  }
+  .skill-category h3 {
+    font-size: 0.95rem; font-weight: 600; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-category h3 .icon { font-size: 1.1rem; }
+  .skill-bar-group { margin-bottom: 0.8rem; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.3rem;
+  }
+  .skill-bar-label span:first-child {
+    font-size: 0.82rem; color: var(--text-secondary);
+  }
+  .skill-bar-label span:last-child {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted);
+  }
+  .skill-bar {
+    height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0;
+  }
+  .skill-bar-fill.cyan { background: var(--accent-cyan); }
+  .skill-bar-fill.blue { background: var(--accent-blue); }
+  .skill-bar-fill.amber { background: var(--accent-amber); }
+  .skill-bar-fill.rose { background: var(--accent-rose); }
+
+  /* ═══ DIFFERENTIATORS ═══ */
+  .diff-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .diff-card {
+    padding: 2rem; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .diff-card:hover { border-color: var(--accent-cyan); transform: translateY(-3px); }
+  .diff-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .diff-card:hover::before { opacity: 1; }
+  .diff-card .number {
+    font-family: var(--mono); font-size: 2.5rem; font-weight: 700;
+    color: var(--accent-cyan); opacity: 0.2; position: absolute;
+    top: 0.8rem; right: 1rem;
+  }
+  .diff-card h3 {
+    font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .diff-card p {
+    font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;
+    position: relative;
+  }
+
+  /* ═══ EDUCATION & CERTS ═══ */
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .edu-card {
+    padding: 1.8rem; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .edu-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .edu-card .sub {
+    font-family: var(--mono); font-size: 0.75rem; color: var(--accent-cyan);
+    margin-bottom: 0.6rem; display: block;
+  }
+  .edu-card p { font-size: 0.85rem; color: var(--text-secondary); }
+  .cert-list { list-style: none; padding: 0; }
+  .cert-list li {
+    padding: 0.5rem 0; font-size: 0.85rem; color: var(--text-secondary);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem;
+  }
+  .cert-list li:last-child { border: none; }
+  .cert-list li::before { content: '◆'; color: var(--accent-cyan); font-size: 0.5rem; }
+
+  /* ═══ CONTACT FOOTER ═══ */
+  .contact-section {
+    padding: 5rem 2rem; text-align: center;
+    background: linear-gradient(to bottom, var(--bg-deep), #0d0d18);
+    border-top: 1px solid var(--border);
+  }
+  .contact-section h2 {
+    font-size: 2rem; font-weight: 700; margin-bottom: 0.8rem;
+  }
+  .contact-section h2 .serif-accent {
+    font-family: var(--serif); font-style: italic; color: var(--accent-cyan); font-weight: 400;
+  }
+  .contact-section p {
+    color: var(--text-secondary); margin-bottom: 2rem; font-size: 1rem;
+  }
+  .contact-links {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-link {
+    font-family: var(--mono); font-size: 0.82rem; color: var(--text-primary);
+    text-decoration: none; padding: 0.7rem 1.5rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    border-color: var(--accent-cyan); color: var(--accent-cyan);
+    background: var(--accent-cyan-dim);
+  }
+  .footer-note {
+    margin-top: 4rem; font-family: var(--mono); font-size: 0.7rem;
+    color: var(--text-muted); letter-spacing: 0.05em;
+  }
+
+  /* ═══ ANIMATIONS ═══ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(0, 212, 170, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.7); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 768px) {
+    nav .nav-links { gap: 0.8rem; }
+    nav .nav-links a { font-size: 0.65rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    section { padding: 3rem 1.5rem; }
+    .timeline { padding-left: 2rem; }
+    .timeline-item::before { left: -2.35rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">JS_</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#edge">Edge</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Finance &times; Technology &times; AI</div>
+    <h1>Jake <span class="serif-accent">Steffens</span></h1>
+    <p class="hero-sub">
+      I've supported portfolio managers at a $4.5B RIA, co-founded two startups (both failed — both invaluable), and now build the systems and automations that run a wealth advisory firm. My background doesn't fit neatly into one box — and that's what makes me useful. I connect business strategy to technical execution because I've sat on both sides of that table. Currently focused on integrating AI into established financial workflows, and looking for a technology-focused operational role where that range of experience actually matters.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">$300M</span>
+        <span class="label">AUM Migrated</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-count="20000">0</span>
+        <span class="label">Files Migrated</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">50+</span>
+        <span class="label">Workflows Built</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">2</span>
+        <span class="label">Startups Founded</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item current reveal">
+      <div class="timeline-meta">
+        <span class="timeline-company">Centura Wealth Advisory</span>
+        <span class="timeline-date">APR 2024 — PRESENT</span>
+      </div>
+      <div class="timeline-role">IT Systems Coordinator</div>
+      <ul class="timeline-desc">
+        <li>Led M&amp;A data migration across Orion, Salesforce, and Addepar — $300M AUM, 20,000+ files migrated at 99.5% accuracy, achieving first billing cycle with minimal inaccuracy across all platforms</li>
+        <li>Built Python and PowerShell automation to migrate and verify 20,000+ files in Box, eliminating an estimated 100+ hours of manual work</li>
+        <li>Built an AI-powered Automation Discovery pipeline that identifies workflow automation opportunities across the firm, ranks them by feasibility and impact, and generates first-pass implementation strategies</li>
+        <li>Sole IT administrator for 50+ employees across 6 platforms (Microsoft 365, Salesforce, Orion, Addepar, Box, DocuSign), resolving 365+ tickets in first 5.5 months</li>
+        <li>Created 50+ Asana workflow automations for SMA management, planning engagements, onboarding/offboarding, insurance, and marketing requests, standardizing processes firm-wide</li>
+        <li>Opened PPLI accounts at SEI, accomplishing in weeks what had been stalled for two years</li>
+        <li>Rebuilt firm's IT security infrastructure from the ground up after offboarding an underperforming consulting team — self-taught EDR, MDR, and RMM systems, implemented automated phishing reporting, and achieved satisfactory SCORE and SOC compliance</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="impact-tag green">DATA MIGRATION</span>
+        <span class="impact-tag blue">AI INTEGRATION</span>
+        <span class="impact-tag amber">AUTOMATION</span>
+        <span class="impact-tag green">PYTHON</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <span class="timeline-company">Heirloom</span>
+        <span class="timeline-date">JUN 2022 — JUN 2023</span>
+      </div>
+      <div class="timeline-role">Chief Growth Officer &amp; Co-Founder</div>
+      <ul class="timeline-desc">
+        <li>Pioneered the "Launchpad to Web3 Utility" — a multi-media ecosystem driven by an NFT subscription plan incentivizing community members to explore the use cases of digital assets</li>
+        <li>Led a talented team of developers, designers, and researchers, scaling from 3 to 15 employees within 1 year</li>
+        <li>Architected tokenomics strategy that enabled platform governance and rewards for collectors and creators</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="impact-tag green">STARTUP LEADERSHIP</span>
+        <span class="impact-tag amber">TEAM SCALING</span>
+        <span class="impact-tag blue">PRODUCT STRATEGY</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <span class="timeline-company">Melodic Labs Consulting</span>
+        <span class="timeline-date">JAN 2022 — 2024</span>
+      </div>
+      <div class="timeline-role">Chief Executive Officer &amp; Founder</div>
+      <ul class="timeline-desc">
+        <li>Developed repeatable processes and frameworks for funding, culture building, and growth strategies</li>
+        <li>Optimized business plans and external communications through meticulous fact-finding and data analysis</li>
+        <li>Provided operational leadership and strategic guidance to multiple seed-stage startups, helping launch their companies from the ground up</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="impact-tag amber">ENTREPRENEURSHIP</span>
+        <span class="impact-tag blue">CONSULTING</span>
+        <span class="impact-tag green">CONTENT STRATEGY</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <span class="timeline-company">Carnegie Investment Counsel</span>
+        <span class="timeline-date">SEP 2020 — APR 2022</span>
+      </div>
+      <div class="timeline-role">Portfolio Management Associate</div>
+      <ul class="timeline-desc">
+        <li>Right-hand operational support for two portfolio managers overseeing $450M in client assets at a $4.5B RIA serving high-net-worth individuals and a single-family office</li>
+        <li>Engineered an inspiring client presentation that led directly to a $25 million investment commitment</li>
+        <li>Researched disruptive innovation across emerging technology sectors, contributing directly to portfolio positioning decisions</li>
+        <li>Built custom data models and applied pattern recognition to identify portfolio opportunities using Bloomberg, Excel, and Black Diamond</li>
+        <li>Worked directly with high-net-worth clients and a family office to ensure a top-tier experience</li>
+        <li>Spearheaded market blogs that succinctly conveyed complex ideas to existing and potential clients</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="impact-tag green">$450M AUM</span>
+        <span class="impact-tag amber">$25M DEAL</span>
+        <span class="impact-tag blue">BLOOMBERG</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <span class="timeline-company">Derivatives Management Group</span>
+        <span class="timeline-date">SEP 2018 — MAY 2020</span>
+      </div>
+      <div class="timeline-role">Head Analyst</div>
+      <ul class="timeline-desc">
+        <li>Presented various futures, options, and swaps plays developed through fundamental and technical analysis</li>
+        <li>Built relationships with investment professionals and alumni to develop investment strategy perspectives</li>
+      </ul>
+      <div style="margin-top: 0.8rem;">
+        <span class="impact-tag blue">DERIVATIVES</span>
+        <span class="impact-tag amber">QUANTITATIVE ANALYSIS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <h3><span class="icon">⚡</span> Programming &amp; Data</h3>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Python</span><span>Intermediate</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill cyan" data-width="58"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>PowerShell</span><span>Intermediate</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill cyan" data-width="55"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Excel (Advanced)</span><span>Expert</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill cyan" data-width="90"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <h3><span class="icon">🔮</span> AI &amp; Automation</h3>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Claude / LLM Prompt Engineering</span><span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill blue" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>AI Agent Development (Claude Code)</span><span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill blue" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Workflow Automation (Asana, Zapier)</span><span>Expert</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill blue" data-width="92"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <h3><span class="icon">🏦</span> Financial Platforms</h3>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Orion</span><span>Expert</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill amber" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Addepar</span><span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill amber" data-width="82"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Salesforce</span><span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill amber" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Bloomberg Terminal</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill amber" data-width="72"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Black Diamond</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill amber" data-width="70"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <h3><span class="icon">🛡️</span> Systems &amp; Security</h3>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Microsoft 365 Administration</span><span>Advanced</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill rose" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>Asana (Certified Ambassador)</span><span>Expert</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill rose" data-width="92"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>EDR / MDR / RMM Security</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill rose" data-width="60"></div></div>
+      </div>
+      <div class="skill-bar-group">
+        <div class="skill-bar-label"><span>DocuSign / Box / SSO</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill rose" data-width="65"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDGE / DIFFERENTIATORS -->
+<section id="edge">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">The Edge</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <span class="number">01</span>
+      <h3>Finance Meets Technology</h3>
+      <p>I've worked both sides — supporting portfolio managers at a $4.5B RIA and building automation at a wealth advisory firm. That combination means I understand what the business actually needs, not just what the ticket says.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="number">02</span>
+      <h3>Two Startups, Two Failures, Real Lessons</h3>
+      <p>Co-founded Heirloom and built Melodic Labs. Neither survived. Both taught me more about leadership, execution, and resilience than any job ever could. I know what it takes to build from nothing — and what it costs when it doesn't work.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="number">03</span>
+      <h3>AI in Practice, Not Theory</h3>
+      <p>I use AI daily to build real tools — automations, data pipelines, this resume. I'm not reading about the future of AI; I'm integrating it into a firm's actual workflows today. Still learning, still building.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="number">04</span>
+      <h3>Cross-Domain Connector</h3>
+      <p>Finance, operations, technology, startup strategy, client management — my experience spans disciplines that rarely overlap. That range makes me useful in rooms where specialists get stuck.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="number">05</span>
+      <h3>I Figure Things Out</h3>
+      <p>Opened accounts that were stalled for two years. Migrated $300M in data across three platforms without downtime. Built 50+ workflow automations from scratch. When there's no playbook, I write one.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="number">06</span>
+      <h3>Relationships First</h3>
+      <p>From high-net-worth clients to engineers to executives, I build trust quickly and maintain it. People bring me problems because I listen well and follow through. That's not a skill I can put a percentage on — it's just how I operate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <h3>Ohio University</h3>
+      <span class="sub">BBA FINANCE — INVESTMENTS TRACK • 3.6 GPA • 2020</span>
+      <p>College of Business, Athens, OH. Specialized in investments, derivatives, and portfolio management.</p>
+    </div>
+    <div class="edu-card reveal">
+      <h3>Certifications</h3>
+      <ul class="cert-list">
+        <li>Asana Ambassador — Workflow Specialist</li>
+        <li>Asana Ambassador — Foundations</li>
+        <li>Asana Ambassador — AI for Work</li>
+        <li>Bloomberg Market Concepts (BMC)</li>
+      </ul>
+    </div>
+    <div class="edu-card reveal">
+      <h3>Currently Pursuing</h3>
+      <ul class="cert-list">
+        <li>Anthropic Academy — Claude &amp; AI Development</li>
+        <li>AI Agent Development &amp; Deployment</li>
+        <li>Advanced Python for Data Engineering</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <h2>Let's <span class="serif-accent">connect.</span></h2>
+  <p>Open to conversations about technology operations, AI implementation, and building systems that matter.</p>
+  <div class="contact-links">
+    <a href="mailto:16jasteffens@gmail.com" class="contact-link">16jasteffens@gmail.com</a>
+    <a href="https://linkedin.com/in/jakesteffens" class="contact-link">LinkedIn →</a>
+    <a href="#" class="contact-link">Cleveland, OH / San Diego, CA / Remote</a>
+  </div>
+  <p class="footer-note">This resume was designed and coded by Jake Steffens — because the medium is the message.</p>
+</section>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => { entry.target.classList.add('visible'); }, index * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Skill bar animation
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.skill-bar-fill');
+        fills.forEach((fill, i) => {
+          setTimeout(() => {
+            fill.style.width = fill.dataset.width + '%';
+          }, i * 100);
+        });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skill-category').forEach(el => skillObserver.observe(el));
+
+  // Counter animation for hero stats
+  function animateCounter(el, target) {
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current).toLocaleString();
+    }, 16);
+  }
+
+  const counterEl = document.querySelector('[data-count]');
+  if (counterEl) {
+    setTimeout(() => { animateCounter(counterEl, parseInt(counterEl.dataset.count)); }, 1000);
+  }
+</script>
+</body>
+</html>
